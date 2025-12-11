@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/meal_detail.dart';
 import '../services/api_service.dart';
+import '../services/favorites_service.dart';
 
 class MealDetailScreen extends StatefulWidget {
   final String mealId;
@@ -17,13 +18,16 @@ class MealDetailScreen extends StatefulWidget {
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
   final ApiService _apiService = ApiService();
+  final FavoritesService _favoritesService = FavoritesService();
   MealDetail? _mealDetail;
   bool _isLoading = true;
+  bool _isFavorite = false;
 
   @override
   void initState() {
     super.initState();
     _loadMealDetail();
+    _checkFavoriteStatus();
   }
 
   Future<void> _loadMealDetail() async {
@@ -42,6 +46,31 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           SnackBar(content: Text('Error loading meal details: $e')),
         );
       }
+    }
+  }
+
+  Future<void> _checkFavoriteStatus() async {
+    final isFav = await _favoritesService.isFavorite(widget.mealId);
+    setState(() {
+      _isFavorite = isFav;
+    });
+  }
+
+  Future<void> _toggleFavorite() async {
+    final newStatus = await _favoritesService.toggleFavorite(widget.mealId);
+    setState(() {
+      _isFavorite = newStatus;
+    });
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            newStatus ? 'Added to favorites' : 'Removed from favorites',
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
     }
   }
 
@@ -69,6 +98,15 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           SliverAppBar(
             expandedHeight: 300,
             pinned: true,
+            actions: [
+              IconButton(
+                icon: Icon(
+                  _isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: _isFavorite ? Colors.red : Colors.white,
+                ),
+                onPressed: _toggleFavorite,
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: Image.network(
                 _mealDetail!.strMealThumb,
@@ -76,7 +114,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               ),
             ),
           ),
-          // Content
           // Content
           SliverToBoxAdapter(
             child: Padding(

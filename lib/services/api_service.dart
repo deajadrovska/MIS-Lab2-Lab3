@@ -75,4 +75,21 @@ class ApiService {
       throw Exception('Failed to load random meal');
     }
   }
+
+  Future<List<MealDetail>> getMealsByIds(List<String> mealIds) async {
+    List<MealDetail> meals = [];
+
+    for (String id in mealIds) {
+      try {
+        final meal = await getMealDetail(id);
+        if (meal != null) {
+          meals.add(meal);
+        }
+      } catch (e) {
+        print('Error loading meal $id: $e');
+      }
+    }
+
+    return meals;
+  }
 }
