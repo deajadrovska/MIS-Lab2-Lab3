@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "277926160790",
+    "project_id": "meal-recipe-app-ec717",
+    "storage_bucket": "meal-recipe-app-ec717.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:277926160790:android:e1910097f1e98d7b4e15b7",
+        "android_client_info": {
+          "package_name": "com.labs.lsb2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATJB62s8bfmLgQcLZeiR6Qq2dvdzkSgIU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
